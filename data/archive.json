@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-10-23",
+    "label": "Week 06 · 情景生成与外推检验",
+    "file": "weekly/view.html?week=2026-10-23",
+    "must_read": 2,
+    "total": 6,
+    "source_file": "weekly/2026-10-23.md",
+    "data_file": "weekly/2026-10-23.json"
+  },
+  {
     "week": "2026-10-16",
     "label": "Week 05 · 信息边界与有效比较",
     "file": "weekly/view.html?week=2026-10-16",

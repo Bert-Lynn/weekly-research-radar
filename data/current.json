@@ -1,215 +1,208 @@
 {
-  "week": "2026-10-16",
-  "label": "Week 05 · 信息边界与有效比较",
-  "updated_at": "2026-10-16",
-  "purpose": "按航空需求与选择、预测和优化方法、可复现AI/CV三层筛选公开研究；先核对信息可用时点、实验比较口径及代码开放范围。",
-  "freshness_note": "本期6篇：4篇窗口内新预印本，2篇航空相关历史补充。检索窗口为2026-10-09 08:00至2026-10-16 08:00（Asia/Tokyo）。航空直接相关范围未确认足够的新作，补充区域空中交通需求选择与城市空中交通机队调度，并明确其与传统航空的差别。10月8日UTC首投的UAM噪声调度论文早于窗口起点，不列为本周新作。核验在10月16日上午进行，不代表覆盖当日全天。",
-  "weekly_summary": "本期把“模型用了什么信息”和“指标究竟比较了什么”放在首位。航空相关的两篇区域/城市空中交通研究连接旅客选择、运营安排与外部约束，但仍是模型化实验，不能直接当作传统航司运营证据。微电网DFL展示了误差更大的预测也能降低调度成本，其报告收益对应特定并网容量与罚金设置。动态层级充电预测则提醒：活动状态若在预测时未知，实验中的校准效果不能直接搬到上线流程。AI两篇分别关注可验证的代码反馈与单步生成；开放权重和采样代码使局部复现可行，却不等于完整训练数据、所有任务代码或低成本重训都已开放。六篇的共同阅读方法是先固定信息、预算与指标，再谈迁移。",
+  "week": "2026-10-23",
+  "label": "Week 06 · 情景生成与外推检验",
+  "updated_at": "2026-10-23",
+  "purpose": "连接航空层级需求、联合概率场景和分布外评估，区分预测分数、结构解释与决策可用性；同时核对公开复现入口。",
+  "freshness_note": "本期6篇：4篇窗口内新预印本，2篇明确标注的历史补充。检索窗口为2026-10-16 08:00至2026-10-23 08:00（Asia/Tokyo），即2026-10-15 23:00至10-22 23:00 UTC。航空直接相关检索未核实足够的窗口内新论文，按范围扩展至概率时空预测、外推评估和Agent逆优化；不把检索日期当发表日期。GenCast为Nature历史论文，航空层级预测为AAAI春季研讨会论文而非主会。本期另附10月20日EUROCONTROL行业预测信号，不计入论文数。",
+  "weekly_summary": "本期围绕一个问题：模型生成了未来情景，何时能相信它足以支持决策？航空层级预测先提醒，份额加总一致与识别竞争变化是两件事；attention模型的单项微弱优势也不能替代多指标比较。GenCast提供扩散与图学习生成联合时空场景的成熟参照，Foehn把传播机制和生成不确定性结合，但实时输入和权重开放仍限制应用。Beyond the record与WhatIf-Bench分别检验极端事件和未见协变量情景，说明常规误差、尾部评分与真实干预可靠性不能互相替代。OptScientist进一步把可解释性问题转为优化结构发现，但排序恢复并不保证唯一真实机制。阅读顺序应从输出对象、可用信息和评估分母开始，再讨论迁移与实现。",
   "scope": [
-    "航空相关 · UAM需求选择 / 供需联合设计 / 机队调度",
-    "方法迁移 · DFL调度 / 动态层级概率预测",
-    "视野拓展 · 可验证代码生成 / 单步视觉生成"
+    "航空需求 · 航线与航司分解 / 行业情景",
+    "方法迁移 · 联合概率场景 / 极端事件 / 干预外推",
+    "视野拓展 · 扩散与图学习 / Agent与符号逆优化"
   ],
   "signals": [
     {
-      "title": "01 模型化航空实验需要说明适用对象",
-      "text": "区域/城市空中交通的短航程、地面交通竞争、起降点及噪声约束，与传统航司网络不同；供需耦合结构可借鉴，收益和参数不能直接移植。"
+      "title": "01 航空预测的增益必须对齐基线与指标",
+      "text": "attention-LSTM的MAPE为9.55%，普通LSTM为9.56%；但后者MAE与RMSE更低。长期份额稳定也部分来自持续性更新规则，不能解读成十年竞争格局已获验证。"
     },
     {
-      "title": "02 决策收益必须连同约束强度报告",
-      "text": "微电网DFL相对同架构MSE双预测器的成本降幅，在40 kW与18 kW并网条件下分别为3.78%与30.60%；限电场景仍有33.513 kWh失供。"
+      "title": "02 场景生成的价值在联合结构",
+      "text": "GenCast输出连贯的时空集合；Foehn利用空气输运先验。可迁移的是结构与随机性分工，以及跨地点、跨时间依赖的验收，而不是直接迁移天气权重或空气物理。"
     },
     {
-      "title": "03 已知未来活动状态是一项强假设",
-      "text": "充电站论文把当天需求是否非零用于定义活动状态，并假设预测时已知。73.6%是达到90%经验覆盖要求的站点比例，不是区间覆盖率。"
+      "title": "03 好的尾部评分不等于极端概率已校准",
+      "text": "Beyond the record保留误报和漏报；只选已发生极端的样本可能改变结论。WhatIf-Bench则显示已见与未见协变量取值下的表现明显不同，普通测试集优胜不能代替外推检验。"
     },
     {
-      "title": "04 搜索节点与运行时间要分开读",
-      "text": "UAM噪声调度的43.16倍比较的是搜索节点；不同线程配置下，平均运行时间并未同比改善。可行解覆盖更好不等于运行速度更快。"
+      "title": "04 可解释公式不等于唯一真实机制",
+      "text": "OptScientist的88/99指合成离散任务的完整偏好排序恢复，不是88个唯一公式被逐字找回；真实行为预测仍需独立讨论可识别性、复杂度与外推范围。"
     },
     {
-      "title": "05 局部可复现与完整复现有明确边界",
-      "text": "AesCode可核验推理与评测入口，但训练数据并未完整开放；Priming的ImageNet权重可用于采样，论文其他任务代码仍待公开。不要把下载入口写成已完成复现实验。"
+      "title": "05 先核验复现入口，再承诺完整复现",
+      "text": "GenCast有官方Mini示例；Foehn代码公开但权重受限；WhatIf代码和数据待发；ProbEx链接当前404；OptScientist未核实完整仓库。方法演示、推理复现与全实验复现必须分开。"
     }
   ],
   "reading_order": [
-    "先读Park的区域空中交通选择与供需联合设计，区分可迁移的建模接口和区域空中交通专属假设。",
-    "再读微电网DFL：将成本表与失供表同时看，核对比较基线、限额和训练信息。",
-    "接着读动态层级充电预测：先理解活动状态假设，再看站点有效率和区间宽度。",
-    "然后读UAM噪声调度：对照可行解覆盖、搜索节点、耗时和线程数。",
-    "最后看AesCode与Priming官方复现入口，先界定可运行的最小部分，再估算重训成本。"
+    "先读航空层级预测：对照普通LSTM与attention-LSTM三项误差，再检查份额规则及历史基准的可用时点。",
+    "用历史GenCast建立联合场景生成的概念，再看Foehn怎样把已知传播机制接入生成过程。",
+    "将Beyond the record与WhatIf-Bench并读：分别列出历史阈值外推与协变量干预外推的实验定义。",
+    "最后读OptScientist：先区分已知真值的合成恢复与真实行为预测，再评价代理系统的贡献。",
+    "复现从GenCast Mini或独立小型合成评测开始；其余工作先阅读论文与可用代码，不把未开放资源当作可运行项目。"
   ],
   "papers": [
     {
-      "title": "Aircraft and Fleet Sizing for Regional Air Mobility: College Town Case Studies",
-      "authors": "Jung Ho Park; Changyeob Lee; Shangqing Cao; Raja Sengupta; Mark Hansen; Pavan Yedavalli",
-      "venue": "arXiv 预印本；已列入 IWAC 2026 官方议程（会议尚未举行）",
+      "title": "Towards Carrier-Level Airline Passenger Demand Forecasting: A Hierarchical Attention Framework for Strategic Planning",
+      "authors": "Fatemeh Mosaiyebzadeh; Nahid Jafari",
+      "venue": "Proceedings of the AAAI Symposium Series 8(1), 188–196；2026 Spring Symposium（不是 AAAI 主会）",
       "year": "2026",
-      "published_at": "2026-05-25 06:07:26 UTC（arXiv v1；历史补充）",
-      "summary": "区域空中交通的座位数选择，需要和票价、旅客方式选择、班次及空机调位一起评估。本文把供需反馈带入机型与机队规模比较，适合作为方法案例阅读。",
-      "data_method": "使用 Replica 合成出行数据构建三个美国大学城走廊；二元 logit 描述 RAM 与驾车选择，经市场份额反演、分段线性化及 McCormick 包络嵌入 MILP。比较4/6/8座、12–30架机队及0.4–1.0成本系数。",
-      "results": "在论文的低成本情景中，方向不平衡市场偏向4座，稠密市场可偏向6座；扩大机队并非总能提高利润。成本系数0.6时，TAMU–Houston 的8座方案约在24架、每日2000名旅客附近趋于饱和。",
-      "evidence": "全文§2.3、§3.2、§4.1–4.2与§4.5；图示读数属于近似情景结果。审读发现：正文TAMU日需求9571，而表1两方向相加8520；UFL正文与表1亦有差异，绝对需求与方向表述需澄清。",
-      "why": "可迁移价值在建模顺序：先给定机型再预测需求，可能遗漏供给改变票价与方式份额的反馈；座位数比较应保留这一反馈。",
-      "focus": "旅客选择 × 票价与时刻联合优化 × 区域机型配置",
-      "future": "可把成本扫描扩展为明确的随机或鲁棒规划，并以独立需求数据、异质机队和地面容量约束检验配置结论。这是后续研究建议，不是本文已验证的能力。",
-      "overlap": "延续选择模型与供给联合决策的主题；增量在区域VTOL座位配置和方向失衡。与传统航司综合班表研究的运营尺度不同。",
-      "gap": "仅比较RAM与驾车，未纳入传统航司及公共交通竞争，机门与停车容量简化；成本扫描不等同于带概率保证的鲁棒优化。未找到公开代码或案例输入下载，复现需补齐数据与参数。",
-      "url": "https://arxiv.org/abs/2605.25456",
+      "published_at": "2026-05-18（历史补充）",
+      "summary": "先预测航线总量，再用持续性份额分配到航司；适合审视“总量预测好”与“竞争份额预测可信”之间的差别。",
+      "data_method": "BTS T-100 数据；训练至2022、验证2023、测试2024。attention-LSTM 作6个月预测并递推；航司份额按0.99上月份额与0.01历史基准更新，再归一化。",
+      "results": "表2：attention-LSTM 的 MAPE 9.55%，ARIMA 11.88%；但普通 LSTM 为9.56%，且 MAE/RMSE 为8447/10221，优于 attention 的8858/11487。不能说 attention 全指标领先。",
+      "evidence": "出版社元数据确认日期、作者与研讨会身份；全文表2核对指标。2025–2034是生成的预测范围，不是已经完成的十年样本外验证。",
+      "why": "总量与份额加总一致只是必要条件；固定竞争结构也可能把结构变化掩盖成稳定预测。",
+      "focus": "读表2及份额更新式；区分预测精度、加总一致性和竞争变化识别。",
+      "future": "演示建议：在公开航线数据上对比持久份额与滚动份额模型，同时报告航线和航司误差，加入结构突变压力测试。非本文已验证结果。",
+      "overlap": "以往周报关注选择与运力联合优化；本文补充层级预测接口，未形成内生票价或航司策略博弈。",
+      "gap": "份额基准使用2019–2024（排除2020）；若用于更早回测须重建当时可用基准。结构稳定部分由规则设定，并不证明十年预测准确；未核实公开实现。",
+      "url": "https://doi.org/10.1609/aaaiss.v8i1.42539",
       "source_urls": [
-        "https://arxiv.org/abs/2605.25456",
-        "https://arxiv.org/html/2605.25456v1",
-        "https://arxiv.org/pdf/2605.25456",
-        "https://iwac.enri.go.jp/program.html"
+        "https://ojs.aaai.org/index.php/AAAI-SS/article/view/42539",
+        "https://ojs.aaai.org/index.php/AAAI-SS/article/download/42539/50099"
       ],
       "priority": "P0",
-      "lane": "航空相关 · 区域空中交通供需联合优化",
-      "level": "窗口外补充预印本；具体发表状态见出处",
+      "lane": "航空需求 · 航线到航司层级预测",
+      "level": "历史补充；已发表研讨会论文",
       "figure": {
         "mode": "redraw"
       }
     },
     {
-      "title": "Noise-Aware Fleet Scheduling for On-Demand Urban Air Mobility with Alternative Flight Paths and Cruise Separation",
-      "authors": "Haoye Chen; Jan Kronqvist; Wilco Burghout; Jianjun Wu; Zhenliang Ma",
-      "venue": "arXiv 预印本（未核实期刊或会议录用）",
+      "title": "Global probabilistic forecasting of air pollution",
+      "authors": "Ammar Kheder; Michael Boy; Zhi-song Liu",
+      "venue": "arXiv 预印本；未核验期刊或会议录用",
       "year": "2026",
-      "published_at": "2026-10-08 14:46:39 UTC（arXiv v1；窗口外近期补充）",
-      "summary": "这项UAM研究把备选航路、起飞时间、高度、空机调位与机队流放入同一优化问题，考察少量空间备选能否改善噪声与调度表现。",
-      "data_method": "以斯德哥尔摩人口与背景噪声栅格构造40个合成需求算例；时间扩展机队流模型结合冲突图、三类团不等式及分支割算法，联合优化服务与调位飞行。",
-      "results": "B123找到可行解40/40，对照Lazy为22/40；平均搜索节点少43.16倍，但平均耗时2182.4秒，高于1884.5秒。单个运营案例中，备选航路由1增至4，目标值降6.71%、模型噪声暴露降15.14%，飞行距离增10.92%。",
-      "evidence": "全文§5.2表4及§5.3、图6–7。43.16倍对应节点数量，不能写成速度提升；B123顺序搜索，对照Gurobi使用20线程。噪声变化来自模型，非实测社区降噪。",
-      "why": "可迁移价值是将物理冲突与同一请求的互斥选择一起加入冲突图，以更强约束改善可行解搜索；评估航路灵活性时同时记录绕飞成本。",
-      "focus": "UAM机队调度 × 航路选择 × 安全间隔与噪声权衡",
-      "future": "可在统一计算配置下重测运行时间，再加入实时需求、飞行时间不确定性、充电、起降冲突与场站容量，检验方法是否适用于滚动调度。",
-      "overlap": "与一般着陆排序、传统航司恢复的决策对象不同；本文增量是有限机队循环与多航路的联合可行性，不是需求预测。",
-      "gap": "请求事先已知，同质机队；仅约束同高度巡航间隔，未建模充电、地面容量及起降冲突。航路数量结论仅来自一个城市、一个需求实现和特定嵌套路线集。公开全文给出算法与参数，未找到配套代码仓库。",
-      "url": "https://arxiv.org/abs/2610.12068",
+      "published_at": "2026-10-19 07:36:10 UTC（arXiv v1；本周新作）",
+      "summary": "Foehn 将计算得到的空气输运与 flow matching 结合，生成1公里污染场集合；重点是将已知机制和可学习不确定性分开。",
+      "data_method": "GHAP 2017–2020训练、2021验证、2022测试；生成后通过 CRPS 训练改善集合离散程度，预测1–7天。",
+      "results": "2022年6324监测站，1天 RMSE 为12.7 µg/m³，CAMS为15.2；4天为14.4对16.4。论文的75%胜出比例使用另一个口径：至少30个共同日的5954站。",
+      "evidence": "全文评估方法及扩展图6；官方仓库结果表确认数值与站点分母。这里是回溯评估，不是已部署业务效果。",
+      "why": "可借鉴“结构先验负责可解释传播，生成器负责多种可能结果”的分工，而非直接把空气物理移植到旅客需求。",
+      "focus": "看校准目标、比较时点、空间分辨率及不同指标的样本口径。",
+      "future": "演示建议：在小规模时空数据上固定传播结构，比较点预测与集合预测的误差、CRPS和覆盖率。只复现方法组件，不声称复现全球系统。",
+      "overlap": "延续概率预测和时空建模，但新增物理计算输运与生成分布的结合。",
+      "gap": "高分辨率初始数据尚非实时可得；不同参考数据会影响极端表现。代码公开，但官方说明模型权重暂限编辑与审稿人，尚不能直接下载权重复现全部结果。",
+      "url": "https://arxiv.org/abs/2610.25941",
       "source_urls": [
-        "https://arxiv.org/abs/2610.12068",
-        "https://arxiv.org/html/2610.12068v1"
+        "https://arxiv.org/abs/2610.25941",
+        "https://arxiv.org/html/2610.25941v1",
+        "https://github.com/AmmarKheder/Foehn"
       ],
       "priority": "P1",
-      "lane": "航空相关 · UAM机队与噪声约束",
-      "level": "窗口外补充预印本；具体发表状态见出处",
+      "lane": "方法迁移 · 生成式时空概率预测",
+      "level": "本周新预印本；非已录用论文",
       "figure": {
         "mode": "redraw"
       }
     },
     {
-      "title": "Decision-Focused Learning for Optimal Battery Scheduling Under Load and Photovoltaic Power Uncertainty in Microgrids",
-      "authors": "Marios Saleptsis; Antoine Lesage-Landry; Marco Mussetta; Sonia Leva",
-      "venue": "arXiv 预印本；作者注明已投稿 Sustainable Energy, Grids and Networks，尚无录用信息",
+      "title": "Beyond the record: evaluating probabilistic AI weather forecasts deep in the tail",
+      "authors": "Bastiaan Van Velthoven; Cas Decancq; Diego G. Miralles; Stijn Luca; Thomas Mortier",
+      "venue": "arXiv 预印本；未核验期刊或会议录用",
       "year": "2026",
-      "published_at": "2026-10-10T19:13:27+09:00",
-      "summary": "微电网电池调度中的预测误差具有方向、时段和约束依赖性。论文将负荷与光伏预测连接到日前承诺、实时平衡两阶段线性规划，以实际运营成本训练预测器；成本收益在并网容量收紧时明显放大。",
-      "data_method": "两层 GRU 输出15分钟粒度的24小时预测，经两个优化层隐式微分。数据按320/80/64天划分训练、验证、测试；光伏来自 MG²Lab，负荷来自52个 JPL 工作场所充电站的聚合需求并缩放至25 kW。两个预测器独立训练，训练各自时另一不确定输入使用真值。",
-      "results": "同架构 DFL 双预测器对比 MSE 双预测器：64天总成本在40 kW并网容量下由€1886.66降至€1815.26，下降3.78%；18 kW时由€2859.49降至€1984.47，下降30.60%。18 kW失供量由279.372降至33.513 kWh，仍未消除。",
-      "evidence": "正文§5给出数据与容量设置；表4、表5核对总成本及失供量；表6给出配对比较；§7承认单次日前承诺、独立训练及缺少训练耗时比较等限制。以上为相对 MSE 基线的特定场景结果，不能泛化为相对所有随机或鲁棒调度方法的优势。",
-      "why": "适合用来说明：预测精度的排名与决策成本的排名可能不同，且这种差异取决于系统还能用多少操作空间吸收预测误差。",
-      "focus": "优先读两阶段优化如何把预测误差变为实时成本，以及表4–6的40/18 kW配对实验；不要只看摘要中的最大降幅。",
-      "future": "可迁移演示：固定测试需求，调节并网容量和失供罚金，同时展示 MAE、运营成本、失供量。再加入滚动重调度及联合预测器训练，测试收益能否保持。此为扩展建议，并非论文已验证结果。",
-      "overlap": "与通用 DFL 研究共享下游任务损失与可微优化层；特色是双不确定输入、两阶段承诺，以及并网灵活性对收益的影响。",
-      "gap": "尚需检验日内滚动修正、联合训练、跨场景泛化和训练计算成本；主要对照为 MSE 预测器，现有结果不足以比较更广泛的随机或鲁棒调度策略。",
-      "url": "https://arxiv.org/abs/2610.14782",
+      "published_at": "2026-10-18 21:35:20 UTC（arXiv v1；本周新作）",
+      "summary": "研究不是只问极端值是否被低估，而是比较完整预测分布对破纪录事件的概率和幅度评分，并保留漏报与误报。",
+      "data_method": "2022年陆地1.5°网格，预测2/5/7/10天；四个 AI 集合系统对比 IFS-ENS，以1979–2021 ERA5记录定义阈值，使用尾部加权 CRPS 和 Brier 分数。",
+      "results": "ERA5验证下温度记录表现总体优于 IFS-ENS，风的优势随深度和提前期减弱。最深热尾部样本很少：表S6中深度2仅28个格点时刻，2.5仅4个，不能当独立大量事件。",
+      "evidence": "全文§3、§5–6及表S6；结论比较现有系统，未隔离训练年份、初始化和架构的因果作用。",
+      "why": "需求峰值评估也应同时看误报、漏报和概率校准；只挑实际高峰日容易形成选择偏差。",
+      "focus": "区分历史阈值来源、事件选择参考和误差评估参考；好评分不等于尾部概率已校准。",
+      "future": "演示建议：固定一组需求预测，比较全样本尾部评分与只选高需求日的误差，展示两种口径如何改变结论。非航空实证结果。",
+      "overlap": "对概率预测增加评估协议层面的审视；不是新的航空预测网络或鲁棒调度算法。",
+      "gap": "仅一年、粗网格，极深尾部有效样本更少；更换验证参考可影响排序。作者给出的 ProbEx 仓库在本次核验返回404，不能声称代码已可完整获取。",
+      "url": "https://arxiv.org/abs/2610.25545",
       "source_urls": [
-        "https://arxiv.org/abs/2610.14782",
-        "https://arxiv.org/html/2610.14782v1"
+        "https://arxiv.org/abs/2610.25545",
+        "https://arxiv.org/html/2610.25545v1"
       ],
       "priority": "P0",
-      "lane": "方法迁移 · 决策导向学习与调度",
-      "level": "本周新预印本；未核验会议或期刊录用",
+      "lane": "方法迁移 · 极端事件与概率预测评估",
+      "level": "本周新预印本；代码入口当前未能访问",
       "figure": {
         "mode": "redraw"
       }
     },
     {
-      "title": "Probabilistic Forecasting of Electric Vehicle Charging in a Time-varying Hierarchical Infrastructure",
-      "authors": "Guillaume Principato; Yvenn Amara-Ouali; Yannig Goude; Bachir Hamrouche; Jean-Michel Poggi",
-      "venue": "arXiv 预印本；元数据未列录用会刊",
+      "title": "WhatIf-Bench: Benchmarking Intervention-Aware Time Series Forecasting",
+      "authors": "Arjun Ashok; Mihir Parmar; Palash Goyal; Bhavana Dalvi Mishra; Chun-Liang Li; Irina Rish; Alexandre Drouin; Jinsung Yoon; Tomas Pfister",
+      "venue": "arXiv:2610.26582v1 预印本；未核验同行评审录用",
       "year": "2026",
-      "published_at": "2026-10-09T22:39:08+09:00",
-      "summary": "充电站新增、停运和恢复运营会改变层级需求及预测不确定性。论文将动态层级预测协调与共形预测结合，使区间校准能够考虑邻近站点的活动状态。",
-      "data_method": "ChargePlace Scotland数据含1398站、32地方行政区和1全国节点。测试期为2024-02-05至08-18，每两周更新，重复10组数据划分。rOLS根据活动节点修正层级；CP-MNR-Nested⋆在共同活动模式下比较校准与测试残差。",
-      "results": "表3在名义90%覆盖要求下，达到要求的站点比例为73.6%±0.6%；普通CP为38.1%±0.4%，CP-MNR为56.2%±0.4%。这是“达到覆盖要求的站点比例”，不是预测区间自身的覆盖率；误差范围为均值±1.96标准误。",
-      "evidence": "正文§2.2明确把当天需求非零作为活动状态，并假设预测时已知；§5.1和§5.3给出滚动实验与有效站点比例；附录A.3的Nested条件保证下界为1−2α，且依赖作者承认真实设定不满足的独立性假设。不能据此宣称现实部署已获90%条件覆盖保证。 官方仓库已核验，提供R/Python实现及预处理数据入口。README说明完整实验内存占用接近36 GB，建议按区域或模块缩小复现规模。",
-      "why": "对充电网络、共享出行站点或其他会增减节点的层级时间序列，可迁移的重点是把网络可用状态纳入校准，而不只是更换点预测模型。",
-      "focus": "优先核对活动状态如何获得、有效站点比例如何计算，以及低活动邻域中的条件表现；区分经验结果与理论保证。",
-      "future": "可迁移演示：选择一个行政区，比较已知停运状态与滞后估计状态下，普通CP和活动感知CP的区间宽度、覆盖率与有效站点比例，并单独统计邻站低活动日。此为扩展建议，并非论文已验证结果。",
-      "overlap": "与概率预测及层级协调研究相连；新增重点是基础设施节点随时间出现或消失时，校准残差也需要匹配活动结构。",
-      "gap": "现实部署需处理预测时未知的活动状态，并重新检验独立性不成立、时间漂移和冷启动条件下的可靠性；当前经验表现不能替代这些保证。",
-      "url": "https://arxiv.org/abs/2610.13588",
-      "code_url": "https://github.com/PrincipatoG/Probabilistic-Hierarchical-EV",
+      "published_at": "2026-10-19 15:32:53 UTC（arXiv v1；本周新作）",
+      "summary": "已有预测准确，不代表能回答未见过的情景变化。WhatIf-Bench把相同历史下的未来拆成已见协变量取值的Replay与范围外取值的Novel，检验预测器是否真正利用外生驱动。",
+      "data_method": "37,665个半合成任务，涉及数据中心、电网、道路交通、水网。先运行模拟器获得基础序列，再叠加人为设定、系统相关的协变量响应关系；并非每次干预都重跑完整物理系统。未来协变量由情景给定。",
+      "results": "论文§4.2报告，Claude Opus 4.8 High的skill由Replay的84.8%降至Novel的50.3%；XGBoost由65.0%降至6.7%。这是相对末值复制基线的误差改善分数，不是准确率或覆盖率。",
+      "evidence": "提交时间见arXiv记录；构造见§3.2；指标与分组结果见§3.5、§4.2。LLM仅输出中位数，数值基础模型输出九个分位数，不能把wQL总榜直接解释为同等概率输出能力。以上为作者报告，未复跑。",
+      "why": "可借鉴其成对情景评测：需求预测在常规测试集表现好，仍需单独检验价格、供给等外生量超出历史范围时的响应。真实业务中的因果识别条件要另行建立。",
+      "focus": "重点读Replay/Novel配对设计，以及基础模拟序列与外加响应函数的区别。",
+      "future": "编辑建议：先用明确生成机制的合成序列做小型情景验收台，固定历史，只改变未来协变量范围；分别画预测误差与响应方向。它是独立教学demo，不声称复现官方基准。",
+      "overlap": "与一般概率预测相比，本研究侧重外生变量干预外推；不是新预测网络，也不能证明模型已掌握真实系统因果机制。",
+      "gap": "官方仓库已可访问，但目前仅assets和README；评测代码与37,665任务数据明确标为Coming soon。暂不把链接视为可运行复现包。",
+      "url": "https://arxiv.org/abs/2610.26582",
       "source_urls": [
-        "https://arxiv.org/abs/2610.13588",
-        "https://arxiv.org/html/2610.13588v1",
-        "https://github.com/PrincipatoG/Probabilistic-Hierarchical-EV"
+        "https://arxiv.org/abs/2610.26582",
+        "https://arxiv.org/html/2610.26582v1",
+        "https://github.com/ashok-arjun/whatif-bench"
       ],
       "priority": "P1",
-      "lane": "方法迁移 · 动态层级概率预测",
-      "level": "本周新预印本；未核验会议或期刊录用",
+      "lane": "方法迁移 · 情景预测与外推评测",
+      "level": "本周新预印本；代码与数据尚待发布",
       "figure": {
         "mode": "redraw"
       }
     },
     {
-      "title": "AesCode: Aesthetic Code Generation with Decoupled Cross-Modal Rewards",
-      "authors": "Xin Gao, Yifan Yang, Xin Li, Pan Wang, Yan Li, Muzhao Tian, Mingxi Cheng, Bei Liu, Kai Qiu, Qi Dai, Dong Chen, Yue Dong, Leandros Tassiulas, Rex Ying, Ji Li, Chong Luo",
-      "venue": "arXiv 预印本，arXiv:2610.18860v1；截至核验未确认同行评审录用",
+      "title": "OptScientist: Automated Discovery of Optimization Laws",
+      "authors": "Ma ZhenYao; Yue Liang; Jian-Qiao Zhu",
+      "venue": "arXiv:2610.28562v1 预印本；未核验同行评审录用",
       "year": "2026",
-      "published_at": "2026-10-14T02:59:31+09:00",
-      "summary": "把生成式视觉设计拆成两类约束：文字提示负责内容真值，生成参考图提供布局与风格线索。AesCode以设计图组织元素及关系，将可程序验证的内容交给规则检查器，将难以解析的视觉属性交给图绑定问答评分，再分别归一化奖励来训练HTML/CSS生成模型。值得迁移的是这种逐属性验收方法。",
-      "data_method": "基于Qwen3-VL-8B/32B，先以3,000个示例SFT，再以7,408个提示做GDPO；奖励覆盖执行、文字、边界、表格/图表、布局、留白与设计。论文基准含300个信息图提示，输入参考图由GPT-Image-2生成；每题生成3次、不挑最好结果。Rule为文字/边界/图表均值，Visual为内容/布局/风格均值，两者再平均为Overall。",
-      "results": "作者自测中，在相同参考图条件下，8B模型Visual从Qwen3-VL-8B的44.72升至75.80，增加31.08个百分点；32B从55.02升至77.44，增加22.42个百分点。AesCode-8B/32B的Overall分别为82.94/85.89。同参考图GPT-5.5的Visual为76.76、Overall为81.28。这里是专门基准分数，不能写成通用编程或交互能力排名。",
-      "evidence": "arXiv提交记录与作者仓库交叉核对了题名、作者和时间；官方8B模型卡可访问，代码包含推理、渲染验证、评测与训练模块。评测说明明确运行失败计零、三次生成全纳入分母。本文为资料核验，未下载权重或实际运行，分数均为作者报告。",
-      "why": "可直接启发可编辑报告、海报、幻灯片和仪表盘的生成与验收：准确文字、真实图表数据和视觉组织应分别计分。一个总的“美观分”容易掩盖内容错误。",
-      "focus": "重点看方法中的设计图与七通道奖励，以及附录F的反例。AesCode-32B在46个含关系结构的提示上，重复失败率为23.9%；30个含语义图标的提示上为23.3%，对应GPT-5.5为10.9%和3.3%。总体高分没有消除复杂关系和图标绘制短板。",
-      "future": "可检验扩展：给生成器加一次渲染后修订，并把失败的关系边、溢出元素和错误数据定点反馈；在固定提示、参考图与预算下比较修订前后每个奖励通道，而不是只展示精选页面。 建议做一个小型“信息图验收台”：先运行官方hospital_dashboard示例，再制作5个公开或合成事实的提示，每题保留3次输出；逐项显示精确文字、ECharts数据、边界检查和人工视觉复核结果。加入一张故意写错数字的参考图，检验输出是否仍遵守提示。此为建议demo，尚未执行；自建小样本不声称复现论文300题成绩。",
-      "overlap": "与截图转代码、可验证奖励强化学习和多目标优化交叉。与像素级重建的关键区别是，生成参考图可能出错，其文字和数字不能替代提示中的内容约束。",
-      "gap": "完整重训与原基准复现仍有材料缺口：论文宣称释放衍生产物，但仓库README及eval说明明确未随附训练/评测数据，本次未核验到完整数据包入口。原始设计图亦不公开。闭源基线生成时间为2026-08-28至09-18，不代表本周最新版模型横评。 资源边界：官方发布运行环境为Python 3.10、CUDA 12.6及8×NVIDIA B200节点；这是作者运行配置，不是推理最低配置。可用8B权重做推理，官方未给最小显存保证。渲染依赖Chromium；布局奖励需正确固定PaddleOCR版本，缺失会返回零。若调用参考图或视觉裁判API，另有调用费用，原文未给完整美元成本。",
-      "url": "https://arxiv.org/abs/2610.18860",
-      "code_url": "https://github.com/microsoft/AesCode",
+      "published_at": "2026-10-20 17:23:40 UTC（arXiv v1；本周新作）",
+      "summary": "先把观察数据学成优化结构，再蒸馏为符号目标与约束；LLM代理负责提出先验、组织实验和批判候选解释。研究对象是发现能解释数据的优化法则，而非仅拟合输入输出。",
+      "data_method": "OptLearner学习优化表示，OptDiscover提取符号形式。OptFeynman含99个由物理方程构造的优化任务；该基准检验核心模型，不使用LLM。另有风险选择CPC18及央行决策案例。",
+      "results": "无噪声OptFeynman中，离散设置88/99任务达到exact-order recovery；连续设置在K=10、50、100时均为78/99。CPC18直接符号模型报告82.9%准确率、5个数值常数。",
+      "evidence": "全文§4.1及图3核对88/99与78/99；§4.2及附录B.3核对行为结果。恢复指标比较偏好排序，不等于逐字找回唯一真实公式；82.9%也不是通用行为预测准确率。",
+      "why": "为“结构可解释但不预先完全固定”的行为建模提供对照思路。关键价值是比较预测拟合、符号复杂度与结构恢复，而非把代理生成的解释直接当作科学发现。",
+      "focus": "优先看核心模型与代理系统分工，区分合成任务的已知真值恢复和真实任务的预测验证。",
+      "future": "编辑建议：构造两个已知效用或成本函数的合成选择环境，检验候选模型是否仅预测相近、却恢复了不同结构；同时记录样本外排序、选择误差和表达式复杂度。不要用预测分数代替可识别性论证。",
+      "overlap": "连接逆优化、符号回归和Agent科研流程；它发现优化问题，不是在既定组合优化问题中学习求解启发式。",
+      "gap": "央行案例仅14个时序外测试季度，外推证据有限；输出token节省不等于总训练算力或美元成本节省。官方项目页未提供可核验代码仓库，当前不能声称完整可复现。",
+      "url": "https://arxiv.org/abs/2610.28562",
       "source_urls": [
-        "https://arxiv.org/abs/2610.18860",
-        "https://arxiv.org/html/2610.18860v1",
-        "https://github.com/microsoft/AesCode",
-        "https://huggingface.co/microsoft/AesCode-8B",
-        "https://raw.githubusercontent.com/microsoft/AesCode/main/eval/README.md"
+        "https://arxiv.org/abs/2610.28562",
+        "https://arxiv.org/html/2610.28562v1",
+        "https://optscientist.github.io/"
       ],
       "priority": "P2",
-      "lane": "视野拓展 · 代码生成与可验证反馈",
-      "level": "本周新预印本；未核验会议或期刊录用",
+      "lane": "视野拓展 · Agent与符号逆优化",
+      "level": "本周新预印本；完整代码未核验",
       "figure": {
         "mode": "redraw"
       }
     },
     {
-      "title": "Are We Overthinking One-Step Generation?",
-      "authors": "Woobin Park, Jaeyeon Kim, Yilun Du, Sitan Chen, Bohyung Han",
-      "venue": "arXiv 预印本，arXiv:2610.20331v1；截至核验未确认同行评审录用",
-      "year": "2026",
-      "published_at": "2026-10-15T00:14:43+09:00",
-      "summary": "Priming Models先让网络做重构，再在特征空间做分布匹配，最终一次前向生成图像。核心问题是：分布匹配难训，是否首先是初始化问题？这提供了一个可迁移的训练思路：先以简单任务塑造可优化的表示与参数响应，再优化最终分布目标。",
-      "data_method": "ImageNet-1K实验为256×256像素空间生成；B/L分别约115.1M/405.1M参数。固定噪声重构预训练80或160轮后，用ResNet-MAE与ConvNeXt特征上的最优传输目标后训练25,000步。官方当前发布范围以ImageNet-256为主。",
-      "results": "作者表1中，Priming-L-160的FID为1.19、FDr⁵为7.10，总训练计算238.95 EFLOPs；W-Flow XL/2分别为1.33、11.07、3744.43 EFLOPs。较小的Priming-B-80为FID 1.47、85.75 EFLOPs，Drifting-B为1.74、1048.23 EFLOPs。计算量包含两阶段和特征编码器，不能直接当成同硬件墙钟或美元节省。",
-      "evidence": "原论文、作者仓库、检查点说明与独立运行的评测脚本说明已核对。FID使用统一实现比较；每个发布检查点以3个采样种子、每种子50,000张类均衡图像评估，三个种子不是三次独立训练。FDr⁵在五种特征空间汇总，排除了参与训练的ConvNeXt。以上仍为作者结果，本次没有实际复跑。",
-      "why": "它把一步生成的训练问题转化为可检查的两阶段设计，且B模型足够小，适合通过固定权重做采样示范。比单纯追逐FID更有启发的是：先验训练目标如何改变后续优化的难度。",
-      "focus": "先看重构预训练的消融，再看ImageNet的统一评测协议。展示图像时同时标注预训练/后训练阶段、检查点、种子与精度；少量漂亮样图不足以支持分布质量结论。",
-      "future": "可检验扩展：在同一小型公开数据集、相同总FLOPs下，比较随机初始化直接分布匹配与重构初始化，再分别替换OT、MMD及特征编码器。需要独立训练重复和置信区间，才能判断收益是否跨数据域与训练种子稳定。 建议先用官方Priming-B-160检查点，在单GPU生成16张固定类别与种子的图，保存PNG及samples.json；可并排展示同规模预训练与后训练输出。无GPU时官方支持CPU、FP32、1张图的烟雾测试。随后1000张pilot只验通流程；若声称复现论文指标，必须恢复50,000张×3种子及规定的采样与评测设置。此为建议demo，尚未执行。",
-      "overlap": "与Drifting Models、W-Flow等直接分布匹配路线相邻；研究重点是先重构、后分布优化。其无需扩散生成教师，并不意味着不依赖预训练特征编码器。",
-      "gap": "发布范围尚不覆盖论文全部实验：官方称文本到图像和世界模型代码计划2026-10-25提供。完整ImageNet训练仍需多卡和数据准备，不能把“单步推理”写成“低成本训练”。FID优势也不自动证明更好的文字遵循、细节真实性或真实场景泛化。 资源边界：论文ImageNet两阶段使用8×H200；仓库准备数据约259GB，另需模型与输出空间。仓库称B训练已在H100 80GB核验；L后训练每卡曾超过85GiB，官方要求H200。单卡采样只需生成器检查点；完整FID/FDr⁵还需固定编码器和参考统计，不需要下载ImageNet原图。未核验到完整美元成本。",
-      "url": "https://arxiv.org/abs/2610.20331",
-      "code_url": "https://github.com/JaeyeonKim01/priming",
+      "title": "Probabilistic weather forecasting with machine learning (GenCast)",
+      "authors": "Ilan Price; Alvaro Sanchez-Gonzalez; Ferran Alet; Tom R. Andersson; Andrew El-Kadi; Dominic Masters; Timo Ewalds; Jacklynn Stott; Shakir Mohamed; Peter Battaglia; Remi Lam; Matthew Willson",
+      "venue": "Nature 637, 84–90 (2025)；2024-12-04在线发表",
+      "year": "2025",
+      "published_at": "2024-12-04在线；2025年卷期（历史补充）",
+      "summary": "历史方法补充：把扩散生成从图像迁移到天气场，输出多条相互不同但空间连贯的未来轨迹，而不只是单一路径或逐点分位数。",
+      "data_method": "条件扩散结合网格上的图Transformer，以上两期状态生成下一期，再以12小时步长推进15天。用1979–2018年ERA5训练，在2019年比较50成员集合；原论文模型分辨率0.25度。",
+      "results": "论文报告，在1320个变量、时效和高度组合中，97.2%的目标CRPS显著优于ENS。该数字不是97.2%准确率或误差降幅；对照为2019年的ENS，不能写成击败2026年现役系统。",
+      "evidence": "Nature正式论文核验在线日期与卷年；原文说明单条15天轨迹在Cloud TPUv5约8分钟，集合可并行，不是整套50成员在笔记本上8分钟。结果为作者报告，未复跑。",
+      "why": "编辑推论：研究需求不确定性时，不仅要校准各点边际分布，还要保留同一场景内的跨地点、跨时段依赖。可与本期极端气候外推研究对照，区分常规集合性能与分布外可靠性。",
+      "focus": "先理解“联合场景样本”与“各节点独立误差条”的区别，再看生成结果怎样进入下游决策评估。",
+      "future": "编辑建议：用官方Mini示例数据和预训练权重生成少量轨迹，比较区域总量的集合分布与独立重排各点后的分布；再把同样检验迁移到合成需求情景。这里只提出demo，不声称已执行。",
+      "overlap": "扩散模型、图学习和概率预测的交叉案例；迁移价值在场景生成与依赖结构，不意味着天气预训练权重能直接预测航空旅客需求。",
+      "gap": "官方GenCast Mini可用免费Colab演示，但明确不代表完整模型性能。完整0.25度模型的TPU指南约需250GB主机内存与32GB显存；GPU路径约300GB与60GB，且须替换attention实现。这是推理路径，不等于低成本重训；未验证Mac运行。",
+      "url": "https://www.nature.com/articles/s41586-024-08252-9",
       "source_urls": [
-        "https://arxiv.org/abs/2610.20331",
-        "https://arxiv.org/html/2610.20331v1",
-        "https://github.com/JaeyeonKim01/priming",
-        "https://github.com/JaeyeonKim01/priming/blob/main/docs/checkpoints.md",
-        "https://github.com/JaeyeonKim01/priming/blob/main/docs/eval.md"
+        "https://www.nature.com/articles/s41586-024-08252-9",
+        "https://github.com/google-deepmind/weathernext",
+        "https://github.com/google-deepmind/weathernext/blob/main/docs/weathernext1_gen/README.md",
+        "https://github.com/google-deepmind/weathernext/blob/main/docs/weathernext1_gen/cloud_vm_setup.md"
       ],
-      "priority": "P2",
-      "lane": "视野拓展 · 单步视觉生成",
-      "level": "本周新预印本；未核验会议或期刊录用",
+      "priority": "P1",
+      "lane": "历史补充 · 扩散式联合时空场景与开源Demo",
+      "level": "历史补充；Nature已发表；官方代码与Mini权重可用",
       "figure": {
         "mode": "redraw"
       }
@@ -217,24 +210,24 @@
   ],
   "actions": [
     {
-      "title": "用同一组约束比较预测误差与决策成本",
-      "time": "公开方法实验建议 · 小规模概念验证",
-      "deliverable": "在合成需求或公开能源数据上固定时序划分，比较MSE训练与成本训练；扫描容量和短缺罚金，同时记录预测误差、实际成本、失供量。所有模型使用同一可用信息，另设滚动重调度基线。此为编辑建议，非论文已完成的航空实验。"
+      "title": "把总量预测与份额规则拆开验收",
+      "time": "公开数据实验建议 · 小规模航线集合",
+      "deliverable": "在公开BTS样本中按时间划分训练、验证和测试；对比持久份额与仅使用当时信息的滚动份额模型，同时记录航线和航司MAE、RMSE、MAPE及加总误差。对零值定义和结构突变单独报告，不能仅用加总一致宣称预测可靠。"
     },
     {
-      "title": "撤去“当天活动状态已知”的假设",
-      "time": "公开方法实验建议 · 一个区域起步",
-      "deliverable": "用单个行政区的充电站数据，对比已知活动状态和仅用滞后状态两种设置。分别报告各站覆盖率、达到目标的站点比例及区间宽度，避免将三者混用；完整原实验的内存需求较高。"
+      "title": "检查联合场景是否保留相关性",
+      "time": "官方示例或合成数据 · 不等于完整模型复现",
+      "deliverable": "先查看GenCast Mini官方运行说明和许可；若资源允许，用少量集合样本比较区域总量分布与逐地点独立打乱后的分布。也可先在合成需求序列完成同样检验。记录模型版本、数据、随机种子和资源，不把Mini结果写成Nature完整模型成绩。"
     },
     {
-      "title": "把优化算法的验收指标拆开",
-      "time": "公开阅读练习 · 一张对照表",
-      "deliverable": "针对UAM调度，列出相同实例的可行解数、最优性间隙、节点数、墙钟时间和线程数；对比前明确终止条件。探索向传统航空迁移前，另列需求模型、机组维护及机场容量等未覆盖因素。"
+      "title": "建立双轨外推评测",
+      "time": "独立教学Demo建议 · 固定生成机制",
+      "deliverable": "设置常规、超历史阈值、超协变量范围三类测试。报告点误差、CRPS或Brier、覆盖率以及误报和漏报；同时展示全样本尾部评分与只筛实际极端样本的差别。各组保持可用信息一致，结论限定于生成机制。"
     },
     {
-      "title": "从官方推理与采样做最小复现",
-      "time": "公开复现建议 · 先确认硬件与许可证",
-      "deliverable": "AesCode先运行少量代码生成与验证样例；Priming先用官方ImageNet权重采样。记录版本、权重、随机种子、显存和耗时。不要将少量样例等同于完整指标复现，也不要声称已复现尚未开放的数据或任务代码。"
+      "title": "对符号解释做可识别性压力测试",
+      "time": "公开方法实验建议 · 合成选择环境",
+      "deliverable": "构造已知效用或成本函数及样本外条件，比较候选表达式的预测误差、偏好排序和复杂度。若多个表达式表现相近，应报告等价或未识别部分，不将代理产出的最简公式直接认定为真实机制。"
     }
   ]
 }
