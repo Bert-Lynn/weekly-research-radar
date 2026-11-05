@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-11-06",
+    "label": "Week 08 · 先验证信息，再谈迁移",
+    "file": "weekly/view.html?week=2026-11-06",
+    "must_read": 2,
+    "total": 5,
+    "source_file": "weekly/2026-11-06.md",
+    "data_file": "weekly/2026-11-06.json"
+  },
+  {
     "week": "2026-10-30",
     "label": "Week 07 · 从预测到可行决策",
     "file": "weekly/view.html?week=2026-10-30",
