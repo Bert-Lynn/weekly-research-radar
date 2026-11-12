@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-11-13",
+    "label": "Week 09 · 校准决策，检验判断",
+    "file": "weekly/view.html?week=2026-11-13",
+    "must_read": 1,
+    "total": 4,
+    "source_file": "weekly/2026-11-13.md",
+    "data_file": "weekly/2026-11-13.json"
+  },
+  {
     "week": "2026-11-06",
     "label": "Week 08 · 先验证信息，再谈迁移",
     "file": "weekly/view.html?week=2026-11-06",
