@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-11-20",
+    "label": "Week 10 · 有建议，也要算代价",
+    "file": "weekly/view.html?week=2026-11-20",
+    "must_read": 1,
+    "total": 4,
+    "source_file": "weekly/2026-11-20.md",
+    "data_file": "weekly/2026-11-20.json"
+  },
+  {
     "week": "2026-11-13",
     "label": "Week 09 · 校准决策，检验判断",
     "file": "weekly/view.html?week=2026-11-13",

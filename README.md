@@ -29,7 +29,7 @@
 - `weekly/YYYY-MM-DD.json`：结构化周报数据
 - `weekly/view.html`：周报阅读器
 
-当前一期：[`2026-11-13`](weekly/view.html?week=2026-11-13)
+当前一期：[`2026-11-20`](weekly/view.html?week=2026-11-20)
 
 
 
