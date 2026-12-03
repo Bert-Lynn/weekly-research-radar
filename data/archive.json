@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-12-04",
+    "label": "Week 12 · 先看覆盖，再拆分贡献",
+    "file": "weekly/view.html?week=2026-12-04",
+    "must_read": 2,
+    "total": 4,
+    "source_file": "weekly/2026-12-04.md",
+    "data_file": "weekly/2026-12-04.json"
+  },
+  {
     "week": "2026-11-27",
     "label": "Week 11 · 看清约束，再比较结果",
     "file": "weekly/view.html?week=2026-11-27",
