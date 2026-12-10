@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-12-11",
+    "label": "Week 13 · 约束变了，旧结论还成立吗？",
+    "file": "weekly/view.html?week=2026-12-11",
+    "must_read": 2,
+    "total": 4,
+    "source_file": "weekly/2026-12-11.md",
+    "data_file": "weekly/2026-12-11.json"
+  },
+  {
     "week": "2026-12-04",
     "label": "Week 12 · 先看覆盖，再拆分贡献",
     "file": "weekly/view.html?week=2026-12-04",
