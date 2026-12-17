@@ -1,149 +1,176 @@
 {
-  "week": "2026-12-11",
-  "label": "Week 13 · 约束变了，旧结论还成立吗？",
-  "updated_at": "2026-12-11",
-  "purpose": "区分航空排程中的预测训练、旧决策保证与新可行域迁移。",
-  "freshness_note": "本期 4 篇：3 篇窗口内首次公开的预印本，1 篇正式期刊历史补读。窗口为东京时间 12 月 4 日 08:00 至 12 月 11 日 08:00（UTC 12 月 3 日 23:00 至 12 月 10 日 23:00）。本轮检索未核实到适合作为本期主读的窗口内航空旅客需求、选择、鲁棒航班计划或机型指派论文；用航空排程历史对照衔接当周的运筹与学习研究。",
-  "weekly_summary": "这期把三种保证拆开：预测误差降低、旧模型决策不变，以及新约束下的决策仍然好。航空排程已有将决策损失用于训练的直接先例；本周新稿分别刻画了跨可行域迁移的条件、在原实例保留决策的预测校正，以及控制偏离统计基准的轻量校正。应用前先明确信息来自已执行方案、决策者的最优选择假设，还是实际成本标签。",
+  "week": "2026-12-18",
+  "label": "Week 14 · 选了什么，不等于为什么选",
+  "updated_at": "2026-12-18",
+  "purpose": "从航空排班、航路改报和偏好优化出发，分清历史行为、决策目标和风险保证。",
+  "freshness_note": "窗口：东京时间 12 月 11 日 08:00 至 12 月 18 日 08:00。共 5 篇：窗口内出现的 1 篇预印本与 2 篇正式期刊论文（其中 CASCADE 此前已有预印本），另有 2 篇窗口前对照。十二月卷期不等于本周首次发表。",
+  "weekly_summary": "航班计划已经能把旅客选择与需求不确定性放进同一个运筹模型；更难的是识别决策者在备选方案都可行时真正看重什么。本期从航空改报记录、专家主动反馈和分布鲁棒学习切入，把“预测得像”“目标学得对”和“新约束下有保证”分别看待。",
   "scope": [
-    "航空 · 到达排程和决策导向预测",
-    "运筹 · 跨可行域的最优性与遗憾",
-    "AI · 校正预测与下游决策评估"
+    "航空 · 航班计划、机型指派与航路改报",
+    "运筹与 AI · 数据驱动分布鲁棒与偏好学习",
+    "工程复现 · 可执行技能复用和独立评测"
   ],
   "signals": [
     {
-      "title": "01 先分清所见数据",
-      "text": "执行记录不等于最优决策，也不等于未选方案的成本。"
+      "title": "01 标签不是效用",
+      "text": "同一航班先报 A 再报 B，不能说明 A 在第二次仍可选，更不能直接识别偏好。"
     },
     {
-      "title": "02 把原问题和新问题分开",
-      "text": "旧实例保持决策的证明，不能自动覆盖新资格规则。"
+      "title": "02 覆盖与后悔不同",
+      "text": "边际覆盖针对新情境的分布，并不自动给出每条规则下的最优性或后悔界。"
     },
     {
-      "title": "03 不只报告平均净收益",
-      "text": "同时报告多少实例受益、多少恶化及尾部损失。"
+      "title": "03 复现要冻结证据",
+      "text": "同一任务重复与新任务迁移分开评，保留工具版本、输入和失败样本。"
     }
   ],
   "reading_order": [
-    "读 Gatwick 实验设置，画清预测、排程和评估三层。",
-    "读 Oban 的切锥充要条件，写出历史观察假设。",
-    "对照 CPR 定理与图 4，分清保证与实测。",
-    "读统计预测校正的逐实例改进分布，检查均值是否由少量样本驱动。"
+    "先读《Transportation Research Part E》的航空排班：哪部分需求会随决策改变？",
+    "再看 Dalmau 等的 §II 和 Eberle 等的实验：比较标签到底从哪里来？",
+    "最后核对 Zhang 等的覆盖事件和 Theorem 4.1；按需看 CASCADE 的技能复用实验。"
+  ],
+  "actions": [
+    {
+      "title": "画出历史记录能识别什么",
+      "time": "一个双世界算例",
+      "deliverable": "同样看到先报 A 后报 B：世界一 A 后来不可选；世界二 A、B 都可选但 B 更便宜。用同一日志展示为什么不能直接学习成本差。"
+    },
+    {
+      "title": "把风险保证写完整",
+      "time": "一张三行表",
+      "deliverable": "分开写集合覆盖事件、该事件上界住的期望损失，以及未保证的新规则下遗憾。"
+    }
   ],
   "papers": [
     {
       "priority": "P0",
-      "lane": "航空运筹 · 历史补读",
-      "title": "Gradient-based smart predict-then-optimize framework for aircraft arrival scheduling problem",
-      "authors": "Go Nam Lui；Soner Demirel",
-      "venue": "Journal of Open Aviation Science",
-      "year": "2025",
-      "published_at": "期刊页面标注 2025-04-24 发布；不计入本周新稿",
-      "url": "https://journals.open.tudelft.nl/joas/article/view/7891",
+      "lane": "航空运筹 · 期刊对照",
+      "title": "Airline planning under market uncertainty and passengers’ choice: Data-driven distributionally robust decomposition-based optimization framework",
+      "authors": "Ali Papi-RAD；Mir Saman Pishvaee；Hadi Sahebi",
+      "venue": "Transportation Research Part E, 216, 105158",
+      "published_at": "2026-12 卷期；不列为窗口内首发",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1366554526004965",
       "source_urls": [
-        "https://journals.open.tudelft.nl/joas/article/download/7891/6321?inline=1"
+        "https://doi.org/10.1016/j.tre.2026.105158"
       ],
-      "summary": "用于航空排程的到达时间预测，是否应按排程损失而不是只按时间误差训练？",
-      "data_method": "用 Gatwick 到达记录与天气变量，比较以预测误差和 SPO+ 为训练目标的多层感知机；下游用混合整数规划排程。",
-      "results": "论文在其历史样本构造的排程实验中比较预测基准与决策导向训练。结果是所设定排程模型里的指标，不是机场实际运营的节省。",
-      "evidence": "核对期刊题录与公开实验设计，未核到可直接复用的原始研究数据下载，未复跑。",
-      "why": "是航空任务中的直接先例，不能把‘将 SPO+ 接到航班排程’本身当创新。",
-      "focus": "追踪预计到达时刻如何进入调度模型，以及评估用的真实成本和比较基准怎样构造。",
-      "future": "固定同一航空样本与同一排程器，分开报告时间预测误差、模型内决策损失和可行性。",
-      "overlap": "与一般决策导向学习共用先预测再优化思路，补上真实航空输入。",
-      "gap": "历史飞行记录不等于未选方案的真实成本；实验不是对新资格规则的迁移保证。",
-      "level": "正式期刊；历史对照",
+      "summary": "航班频次、时刻和机型怎样共同响应市场需求和旅客选择？",
+      "data_method": "把出发地—目的地需求不确定性与旅客选择纳入联合航班计划，利用数据驱动分布鲁棒模型和分解求解。",
+      "results": "论文将因容量不足流失的需求如何回流至替代方案内生化；这里只根据公开摘要和问题定义描述，不复述未核实的数值。",
+      "evidence": "核对出版社题录、摘要和建模说明；未复跑。",
+      "why": "通用的‘旅客选择＋分布鲁棒航班计划＋机型指派’已有直接对照。",
+      "focus": "分清潜在需求、旅客选择和实际承运量。",
+      "future": "比较同一需求下允许与不允许旅客改选的结果。",
+      "overlap": "旅客选择是约束优化系统的一部分。",
+      "gap": "不是从决策日志识别决策者的成本或新规则下遗憾。",
+      "level": "正式期刊；近期期刊对照",
+      "year": "2026",
       "figure": {
         "mode": "redraw"
       }
     },
     {
       "priority": "P0",
-      "lane": "运筹理论 · 本周预印本",
-      "title": "When Do Optimal Decisions Transfer? Exact Geometry of Decision Transfer Across Changing Feasible Regions",
-      "authors": "Volkan Oban",
-      "venue": "Preprints.org",
+      "lane": "航空数据 · 会议对照",
+      "title": "Learning Airline Route Preferences from Flight-Plan Revisions to Support Fuel-Efficient Alternatives",
+      "authors": "Ramon Dalmau 等",
+      "venue": "SESAR Innovation Days 2026",
+      "published_at": "2026-12-10 会议日程；早于本期窗口",
+      "url": "https://www.sesar.eu/sites/default/files/documents/sid/2026/papers/SIDS_2026_paper__107%20v1.pdf",
+      "source_urls": [
+        "https://www.sesar.eu/SIDS2026"
+      ],
+      "summary": "从一个航班的两次实际申报，能预测哪条航路后来取代前一条吗？",
+      "data_method": "用约 148 万对同一航班的连续改报训练排序，在较晚季度检验，并防止申报时序直接泄漏标签。",
+      "results": "测试准确率 68.1%，最佳单指标规则 55.0%；选择性建议的 79.2% 是与后续申报一致，不是实际接受率。",
+      "evidence": "核对公开全文摘要、§II 和官方议程；未核实原始档案下载。",
+      "why": "对‘从航空行为日志学偏好’是最直接的排重材料。",
+      "focus": "确认两条航路是否在同一时点都可选。",
+      "future": "把同时可行的案例与无法确认的案例分开，再谈偏好估计。",
+      "overlap": "利用真实替换记录，不把随机构造的未选路线标作拒绝。",
+      "gap": "未观察同一时点可行菜单、内部成本或实际节油。",
+      "level": "已公开会议论文；窗口前对照",
       "year": "2026",
-      "published_at": "2026-12-04 对外发布；2026-12-02 投稿；未同行评审",
-      "url": "https://www.preprints.org/manuscript/202612.0479",
-      "source_urls": [],
-      "summary": "已知旧决策在旧约束下最优，能不能证明某个方案在新约束下也最优？",
-      "data_method": "在线性目标和已知多面体下，用旧决策的最优性约束刻画相容成本集合，再在目标可行域计算最坏损失。",
-      "results": "给出切锥包含的充要条件；在相应成本界与近似一致条件下刻画最坏目标遗憾。成本向量没有完全识别，也可能证实一个共同最优方案。",
-      "evidence": "核对 v1 摘要、假设及理论结论；不把未审预印本当最终出版。",
-      "why": "把‘预测成本准不准’与‘旧决策能否证明新决策’分开。",
-      "focus": "先列出观察到的究竟是最优决策、执行记录，还是带噪总成本，再决定能否应用定理。",
-      "future": "用小匹配枚举构造相同历史却给出不同最优解的两组成本，核对最坏损失。",
-      "overlap": "与逆优化和学习后的约束迁移相关；不同于只观察含噪方案总成本。",
-      "gap": "历史执行不一定最优，不能未经验证代入；也不是航空应用的因果评估。",
-      "level": "本周在线预印本；理论范围待同行评审",
       "figure": {
         "mode": "redraw"
       }
     },
     {
       "priority": "P1",
-      "lane": "AI × 运筹 · 本周预印本",
-      "title": "Recovering Predictions without Regretting Decisions: A Cone-constrained Prediction Recovery for Decision-Focused Learning",
-      "authors": "Junhyeong Lee；Sangjin Jin；Yongjae Lee",
-      "venue": "arXiv:2612.10859",
-      "year": "2026",
-      "published_at": "2026-12-07 首次提交；作者自述 AAAI 2027 接收，未核正式会议录",
-      "url": "https://arxiv.org/abs/2612.10859",
+      "lane": "运筹 × 学习 · 本周预印本",
+      "title": "Toward Distributionally Robust Decision-Focused Learning",
+      "authors": "Xuhui Zhang；Hoomaan Maskan；Alp Yurtsever；Suvrit Sra",
+      "venue": "arXiv:2612.18873",
+      "published_at": "v1 2026-12-11 提交 UTC；相关版本此前见于 NeurIPS 2026 ML×OR workshop 名单",
+      "url": "https://arxiv.org/abs/2612.18873",
       "source_urls": [
-        "https://arxiv.org/html/2612.10859v1"
+        "https://arxiv.org/html/2612.18873v1",
+        "https://mlxor-2026.github.io/papers/"
       ],
-      "summary": "能不能让预测值更接近真实，同时保留原模型在拟合实例上的决策？",
-      "data_method": "冻结预测器的表示，用带最优性约束的凸二次规划重拟合仿射输出层。另在不重训条件下测试改变后的最短路和能源排程问题。",
-      "results": "图 4 的改向最短路中，四个原决策模型的归一化遗憾为 84%–145%；校正后五个模型落在 13.9%–16.4%，独立 MSE 基线为 13.2%。这是受测设置的结果，未显示超过该基线。",
-      "evidence": "核对 §6.4、图 4 与定理适用范围；未复跑。",
-      "why": "说明方法在旧问题的保证与新约束下的经验结果必须分开。",
-      "focus": "找出定理中的拟合样本、精确求解与唯一最优条件，再对照图 4 改了什么。",
-      "future": "构造一个保持旧匹配、降低总体预测误差但在新增交换后选错的例子；分别核验三个指标。",
-      "overlap": "区别于联合训练：它约束预测校正留在旧决策的最优区域。",
-      "gap": "定理不覆盖图 4 的问题变化；也不能用总体预测误差代理新交换的定价质量。",
-      "level": "本周预印本；迁移为经验评估",
+      "summary": "学到的条件分布不准时，稳健决策能给出多强的保证？",
+      "data_method": "用分离校准数据构造 Wasserstein 分布集合，修正有限样本与熵正则误差，把稳健求解纳入训练。",
+      "results": "在交换性与相应集中条件下给出有限样本边际覆盖；在覆盖事件上稳健目标上界住真实条件期望损失。实验是投资组合算例。",
+      "evidence": "核对 arXiv §3–4 与摘要；未复跑，未核实正式期刊发表。",
+      "why": "适合检验‘给预测加个区间就能保证调度’这类说法。",
+      "focus": "画出覆盖的是整个条件分布，不是未来某个值或每个情境。",
+      "future": "先明确历史信息和成本样本是否支撑校准，再套用优化层。",
+      "overlap": "与决策导向学习和分布鲁棒优化直接相接。",
+      "gap": "并非新可行域下的逐情境遗憾保证。",
+      "level": "本周 arXiv 长文；不视为正式期刊",
+      "year": "2026",
+      "figure": {
+        "mode": "redraw"
+      }
+    },
+    {
+      "priority": "P1",
+      "lane": "偏好学习 · 本周期刊",
+      "title": "User-aligned optimization of a compact particle accelerator",
+      "authors": "Christoph Eberle 等",
+      "venue": "Nature Machine Intelligence",
+      "published_at": "2026-12-14 正式在线",
+      "url": "https://www.nature.com/articles/s42256-026-01341-6",
+      "source_urls": [],
+      "summary": "不预先写死目标权重，能否用专家反馈建立一个可用于优化的目标？",
+      "data_method": "先从输出学习低维特征，再以专家比较估计偏好，最后用贝叶斯优化选择下一次实验。",
+      "results": "论文所报告的偏好预测 AUC 为 0.831，两个参照为 0.647 和 0.700；这是偏好判别指标，不是新业务的调度收益。",
+      "evidence": "核对 Nature 题录、方法及实验结果，未复跑。",
+      "why": "把显式向专家询问与从历史行为反推偏好区分开。",
+      "focus": "关注训练中的专家比较样本是如何形成的。",
+      "future": "可用纯合成排程方案比较固定权重与区间化偏好。",
+      "overlap": "与航路选择一样面对代理目标，但这里有主动反馈。",
+      "gap": "不能假设拥有同样反馈机制，更不能直接迁移性能数值。",
+      "level": "正式期刊；方法对照",
+      "year": "2026",
       "figure": {
         "mode": "redraw"
       }
     },
     {
       "priority": "P2",
-      "lane": "统计预测 × 决策 · 本周预印本",
-      "title": "Decision-Focused Corrections to Statistical Forecasts",
-      "authors": "Ayda Moraveji；Louis-Martin Rousseau",
-      "venue": "arXiv:2612.14081",
-      "year": "2026",
-      "published_at": "2026-12-08 首次提交（UTC）；按预印本记录",
-      "url": "https://arxiv.org/abs/2612.14081",
+      "lane": "AI 工程 · 本周正式发表",
+      "title": "Cumulative agentic skill creation through autonomous development and evolution",
+      "authors": "Xu Huang；Junwu Chen；Yuxing Fei；Zhuohan Li；Philippe Schwaller；Gerbrand Ceder",
+      "venue": "Nature Machine Intelligence",
+      "published_at": "2026-12-16 正式在线；此前已有 arXiv 预印本",
+      "url": "https://www.nature.com/articles/s42256-026-01350-5",
       "source_urls": [
-        "https://arxiv.org/html/2612.14081v1"
+        "https://arxiv.org/abs/2512.23880",
+        "https://github.com/CederGroupHub/CASCADE"
       ],
-      "summary": "不重做整个统计预测模型，能否用小幅校正提升下游决策？",
-      "data_method": "以固定统计预测为参照学习仿射校正，用惩罚系数控制偏离，测试能源排程和背包。",
-      "results": "作者报告模型内平均遗憾可与直接 SPO+ 训练相近或更低；相对纯统计基准，平均收益并不均匀，能源算例的正向收益较集中。",
-      "evidence": "核对 arXiv 题录、摘要与实验分析；未复跑，不把案例均值视为单个实例保证。",
-      "why": "给现有预测模型如何接入决策层提供了一个强对照，不必用更大模型才能检验改进。",
-      "focus": "分别看正向收益、恶化损失及各自出现频率，而非只看一个净均值。",
-      "future": "在同一测试集逐项保存校正前后的目标值，报告改善、恶化和持平样本及尾部损失。",
-      "overlap": "与保持旧决策的硬约束不同，这里通过惩罚控制偏离。",
-      "gap": "没有给出新可行交换的历史数据覆盖保证；实验性能不能外推到未知规则。",
-      "level": "本周预印本；方法与算例对照",
+      "summary": "一次做对能否积累成下次还能用的可执行能力？",
+      "data_method": "比较关闭记忆、同模型复用和跨模型复用，在作者的科学工具基准上验证。",
+      "results": "在论文的跨模型复用设置中，GPT-4.1-mini 总体成功率从无记忆的 72.8% 到 96.6%；仅限受测设置。",
+      "evidence": "核对期刊方法与其中的复用对照，作者公开了代码入口；未独立执行。",
+      "why": "可借鉴评测设计，而无需照搬多智能体或扩大项目。",
+      "focus": "把同题复跑、新题迁移和成本分别报告。",
+      "future": "在冻结的合成样本上对比是否允许复用已有测试脚本，记录错误复用。",
+      "overlap": "与可复用工具验证有关，不等同于学习运筹约束。",
+      "gap": "受测任务上的复用不能当成真实航空系统里的安全、正确或泛化保证。",
+      "level": "正式期刊；工程拓展",
+      "year": "2026",
       "figure": {
         "mode": "redraw"
       }
-    }
-  ],
-  "actions": [
-    {
-      "title": "构造两个旧日志完全一致的世界",
-      "time": "一个三方案算例",
-      "deliverable": "固定历史成本 10 和 12；新开放方案分别取 6 和 16，输出两种世界的真最优与旧解损失。明确这不是航空实证。 "
-    },
-    {
-      "title": "验证迁移不等于降误差",
-      "time": "一张三列结果表",
-      "deliverable": "在相同训练集与历史规则下，对照点预测误差、旧解一致率和新规则下的真实遗憾；给出至少一个不一致案例。"
     }
   ]
 }

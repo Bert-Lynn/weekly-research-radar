@@ -1,5 +1,14 @@
 [
   {
+    "week": "2026-12-18",
+    "label": "Week 14 · 选了什么，不等于为什么选",
+    "file": "weekly/view.html?week=2026-12-18",
+    "must_read": 2,
+    "total": 5,
+    "source_file": "weekly/2026-12-18.md",
+    "data_file": "weekly/2026-12-18.json"
+  },
+  {
     "week": "2026-12-11",
     "label": "Week 13 · 约束变了，旧结论还成立吗？",
     "file": "weekly/view.html?week=2026-12-11",
